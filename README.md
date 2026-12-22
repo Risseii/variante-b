@@ -2,7 +2,7 @@
 
 Un juego de 8 rondas: ves los datos de un test A/B, decides si lanzarías la versión B y después descubres qué pasaba en realidad.
 
-**Jugar:** enlace pendiente de publicación. Mientras tanto, puedes [probarlo en local](#cómo-probarlo-en-local).
+**Jugar:** <https://variante-b.netlify.app>. También puedes [probarlo en local](#cómo-probarlo-en-local).
 
 ## Por qué existe
 

@@ -1,7 +1,11 @@
-# Publica solo el juego y sus datos
+# Publica solo el juego y sus datos.
+# La base es "app" para que Netlify no instale requirements.txt, que solo usa el notebook.
 [build]
-  command = "mkdir -p dist && cp -r app data dist/"
+  base = "app"
+  command = "mkdir -p dist/app && cp index.html dist/app/ && cp -r ../data dist/"
   publish = "dist"
+  # Construir siempre: sin esto, un cambio solo en data/ no se publicaría
+  ignore = "exit 1"
 
 # La dirección principal abre el juego
 [[redirects]]
