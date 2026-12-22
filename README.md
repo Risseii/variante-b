@@ -10,9 +10,11 @@ En cada ronda ves los datos de una prueba y eliges una de cuatro decisiones: lan
 
 Seguir probando no significa mirar los resultados cada día hasta que salga algo. Significa seguir mostrando las dos versiones a más personas hasta alcanzar el tamaño de muestra fijado al principio, y decidir una sola vez al final.
 
-## Por qué existe
+## Qué problema aborda
 
-Saber calcular un p-valor no basta para decidir bien. En un test A/B hay trampas habituales: muestras pequeñas, mirar antes de tiempo, demasiadas métricas, repartos rotos o la paradoja de Simpson. Este proyecto de aprendizaje las convierte en decisiones concretas y las explica en lenguaje sencillo. Los datos son simulados con un efecto conocido, así que se puede comparar cada decisión con la verdad.
+Saber calcular un p-valor no basta para decidir bien. En un test A/B hay trampas habituales: muestras pequeñas, mirar los resultados antes de tiempo, demasiadas métricas, repartos rotos o la paradoja de Simpson. Este proyecto de aprendizaje las convierte en decisiones concretas y las explica en lenguaje sencillo.
+
+En la vida real nunca sabes con certeza si la versión B es mejor: solo ves los datos de la prueba. En este juego sí se sabe, porque los datos son simulados. Por eso, después de cada decisión, el juego muestra lo que pasaba en realidad: si B era mejor o igual que A. Así puedes comparar tu decisión con la verdad.
 
 ## Qué aprende cada ronda
 
@@ -43,8 +45,7 @@ El detalle está en [docs/decisiones_estadisticas.md](docs/decisiones_estadistic
 
 ## Límites del proyecto
 
-- **Datos simulados.** Las situaciones son inventadas. El juego entrena el razonamiento y no muestra resultados de ningún negocio.
-- **La verdad la defino yo.** El efecto real de cada ronda es una elección al simular.
+- **Datos y resultados inventados.** Las situaciones y los números son simulados, y en cada ronda elegí de antemano si B era mejor o igual que A. Por eso el juego no dice qué asunto de correo o qué botón funciona mejor en la vida real: solo sirve para practicar cómo leer los resultados de una prueba.
 - **Solo 8 casos,** y solo en uno (la ronda 2) la mejor decisión es lanzar B. Eso no significa que casi nunca haya que lanzar.
 - **No cubre** métodos bayesianos ni tests secuenciales. Quedan como mejora futura.
 - **Las puntuaciones son un criterio didáctico.** En un caso real, la decisión depende también de costos y riesgos.
