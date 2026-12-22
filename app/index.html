@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Lanzarías la variante B?</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --fondo: #fdfcf7;
+    --hoja: #ffffff;
+    --tinta: #1b1c19;
+    --gris: #5c5e57;
+    --linea: #d3d5c8;
+    --panel: #f0f1ea;
+    --rosa: #ffaae6;
+    --rosa-suave: #ffecf8;
+    --lima: #d0f13a;
+    --lima-suave: #f9ffe0;
+    --texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --cifra: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 1rem/1.5 var(--texto); }
+  main { max-width: 82rem; margin: 0 auto; padding: 1rem .75rem 3rem; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 .6rem; letter-spacing: -.01em; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); }
+  h2 { font-size: 1.6rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.4rem; }
+  h1:focus, h2:focus { outline: none; }
+  p { margin: 0 0 .85rem; }
+  a { color: inherit; text-underline-offset: 3px; }
+  svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  :focus-visible { outline: 3px solid #7a3cff; outline-offset: 2px; }
+  .pantalla { animation: entrar .25s ease-out; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
+  .nota { color: var(--gris); font-size: .9rem; }
+
+  /* Barra superior */
+  .barra-superior { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; background: var(--hoja); border: 2px solid var(--tinta); border-radius: 2rem; padding: .55rem .8rem; margin-bottom: 1rem; }
+  .logo { width: 2.2rem; height: 2.2rem; border: 2px solid var(--tinta); border-radius: 50%; background: var(--lima); display: grid; place-items: center; }
+  .marca { font-weight: 700; font-size: 1.05rem; }
+  .inicio { display: inline-flex; align-items: center; gap: .7rem; padding: 0; border: 0; border-radius: 2rem; background: none; color: var(--tinta); font-family: var(--texto); text-align: left; cursor: pointer; }
+  .inicio:hover .marca { text-decoration: underline; text-underline-offset: 4px; }
+  .derecha { flex-wrap: wrap; justify-content: flex-end; }
+  .progreso { display: flex; align-items: center; gap: .6rem; font: .8rem var(--cifra); }
+  .avance { display: flex; gap: .3rem; }
+  .avance span { width: 1.25rem; height: .65rem; border-radius: 1rem; background: var(--panel); border: 1px solid var(--linea); }
+  .avance .hecho { background: var(--tinta); border-color: var(--tinta); }
+  .avance .actual { background: var(--lima); border: 2px solid var(--tinta); }
+  .derecha { margin-left: auto; display: flex; gap: .5rem; }
+  .pildora { display: inline-flex; align-items: center; gap: .35rem; border: 2px solid var(--tinta); border-radius: 2rem; padding: .3rem .9rem; font-weight: 700; font-size: .88rem; }
+  .pildora svg { width: 1rem; height: 1rem; }
+  .puntos { background: var(--tinta); color: var(--lima); font-family: var(--cifra); }
+
+  /* Tarjetas */
+  .mesa { display: grid; gap: 1rem; align-items: start; }
+  @media (min-width: 62rem) { .mesa { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.6rem; } }
+  .tarjeta, .decision { border: 2px solid var(--tinta); border-radius: 1.5rem; padding: 1.1rem; }
+  .tarjeta { background: var(--hoja); }
+  .decision { background: var(--tinta); color: #fff; }
+  @media (min-width: 40rem) { .tarjeta, .decision { padding: 1.6rem; } }
+  .sola { max-width: 46rem; margin: 0 auto; }
+  .etiqueta { display: inline-block; border: 2px solid var(--tinta); border-radius: 2rem; padding: .15rem .65rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--tinta); }
+  .etiqueta.rosa { background: var(--rosa); }
+  .etiqueta.lima { background: var(--lima); }
+  .encabezado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .7rem; }
+  .exito { display: inline-flex; align-items: center; gap: .4rem; background: var(--panel); border: 1px solid var(--linea); border-radius: 2rem; padding: .35rem .8rem; font-size: .9rem; }
+  .exito svg { width: 1rem; height: 1rem; }
+  .contexto { color: var(--gris); }
+
+  .versiones { display: grid; gap: .8rem; margin: 1.2rem 0; }
+  @media (min-width: 34rem) { .versiones { grid-template-columns: 1fr 1fr; gap: 1.2rem; } }
+  .version { display: flex; flex-direction: column; border: 2px solid var(--tinta); border-radius: 1.25rem; padding: 1rem 1.1rem; background: var(--rosa-suave); }
+  .version.es-b { background: var(--lima-suave); }
+  .version header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font: .82rem var(--cifra); }
+  .version .descripcion { flex: 1; font-weight: 700; margin: .6rem 0; }
+  .medida { display: flex; justify-content: space-between; align-items: flex-end; gap: .5rem; font-size: .82rem; font-weight: 700; }
+  .medida b { font: 700 1.55rem var(--cifra); white-space: nowrap; }
+  .carril { display: block; height: 1rem; border: 2px solid var(--tinta); border-radius: 1rem; background: var(--hoja); overflow: hidden; margin-top: .3rem; }
+  .barra { display: block; height: 100%; background: var(--rosa); border-right: 2px solid var(--tinta); transform-origin: left; animation: crecer .5s ease-out; }
+  .es-b .barra { background: var(--lima); }
+  @keyframes crecer { from { transform: scaleX(0); } }
+
+  .numeros { background: var(--panel); border: 2px solid var(--tinta); border-radius: 1.25rem; padding: .9rem 1.1rem; margin-top: .8rem; }
+  .numeros h3 { margin: 0 0 .5rem; }
+  .cifras { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+  .hoja .cifras { padding: 0; }
+  .cifras li { margin-bottom: .25rem; }
+  .cifras b, .tasas b { font-family: var(--cifra); white-space: nowrap; }
+  .numeros .tasas { font: .85rem var(--cifra); margin-bottom: .6rem; }
+  .pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: .5rem; border-top: 1px solid var(--linea); margin-top: .7rem; padding-top: .6rem; font-size: .85rem; }
+  .pie span { color: var(--gris); font-family: var(--cifra); }
+  .pie details { flex: 1 1 16rem; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details p { margin: .5rem 0 0; }
+  .aviso { border: 2px dashed var(--tinta); border-radius: 1rem; padding: .7rem 1rem; margin: 1rem 0 0; }
+
+  /* Panel de decisión y resultado */
+  .decision > p { color: #c9cbc2; font-size: .92rem; }
+  .opciones { display: grid; gap: .8rem; margin-top: 1.4rem; }
+  .opcion { display: flex; align-items: center; gap: .9rem; text-align: left; width: 100%; background: var(--hoja); color: var(--tinta); border: 2px solid var(--hoja); border-radius: 1rem; padding: .9rem 1rem; font: inherit; cursor: pointer; transition: transform .15s, border-color .15s; }
+  .opcion:hover { transform: translateX(4px); border-color: var(--lima); }
+  .opcion span:nth-child(2) { flex: 1; }
+  .opcion strong { display: block; font-size: 1.05rem; }
+  .opcion small { display: block; color: var(--gris); font-size: .9rem; }
+  .icono { width: 2.7rem; height: 2.7rem; flex: none; border: 2px solid var(--tinta); border-radius: 50%; display: grid; place-items: center; background: var(--panel); }
+  .icono.lima { background: var(--lima); }
+  .icono.rosa { background: var(--rosa); }
+  button.principal, button.pildora { cursor: pointer; font-family: var(--texto); color: var(--tinta); }
+  button.pildora { background: var(--panel); }
+  button.principal { width: 100%; margin-top: 1rem; min-height: 3.2rem; background: var(--lima); border: 2px solid var(--tinta); border-radius: 2rem; font-size: 1.05rem; font-weight: 700; }
+  button.principal:hover { background: var(--rosa); }
+
+  .veredicto { border-radius: 1rem; padding: .9rem 1rem; color: var(--tinta); }
+  .veredicto p { margin: 0; }
+  .veredicto h2 { font-size: 1.35rem; margin-bottom: .3rem; }
+  .bien { background: var(--lima); }
+  .medio { background: #ffe08a; }
+  .mal { background: #ffb29c; }
+  .hoja { background: var(--hoja); color: var(--tinta); border-radius: 1rem; padding: 1rem; margin-top: .8rem; }
+  .practica { background: var(--lima-suave); border: 2px solid var(--tinta); border-radius: 1rem; padding: .8rem 1rem; margin: 1rem 0 0; font-weight: 700; font-size: 1.1rem; }
+  .practica small { display: block; font-size: .75rem; color: var(--gris); text-transform: uppercase; letter-spacing: .05em; }
+  .hoja .numeros { border-width: 1px; }
+  .alerta { background: #ffb29c; border: 2px solid #9a2a0c; border-radius: .75rem; padding: .6rem .8rem; font-weight: 700; }
+  .veredicto { scroll-margin-top: .75rem; }
+  .veredicto .leccion { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid rgb(27 28 25 / .3); font-size: .85rem; font-weight: 700; }
+  .mas > summary { font-size: 1.02rem; }
+  .mas[open] > summary { margin-bottom: .4rem; }
+  /* "Siguiente ronda" siempre a la vista, pegado abajo del panel */
+  .fijo { position: sticky; bottom: 0; background: var(--tinta); padding: .7rem 0; margin-bottom: -.7rem; }
+  .fijo button.principal { margin: 0; }
+  .hoja ul { margin: 0; padding-left: 1.2rem; }
+
+  .puntuacion { font: 700 3.2rem/1 var(--cifra); margin: .5rem 0 1rem; }
+  .puntuacion small { font-size: 1.1rem; color: var(--gris); }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; margin: .5rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: .45rem .5rem; border: 1px solid var(--linea); }
+  td.num { font-family: var(--cifra); }
+  td small { display: block; color: var(--gris); }
+  ul.lista { padding-left: 1.2rem; }
+  footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
+  dialog { border: 2px solid var(--tinta); border-radius: 1.25rem; max-width: 30rem; padding: 1.4rem; background: var(--fondo); color: var(--tinta); }
+  dialog::backdrop { background: rgb(27 28 25 / .55); }
+
+  @media (prefers-reduced-motion: reduce) { .pantalla, .barra { animation: none; } .opcion { transition: none; } }
+</style>
+</head>
+<body>
+<main id="juego"><p>Cargando…</p></main>
+<dialog id="reglas" aria-labelledby="reglas-titulo">
+  <h2 id="reglas-titulo">Reglas</h2>
+  <p>En cada ronda ves una prueba A/B y decides qué hacer. Después descubres qué pasaba en realidad.</p>
+  <p>Mejor decisión: +10 puntos. Decisión aceptable: +5. Cualquier otra: −10.</p>
+  <p>Las situaciones son inventadas y los datos son simulados.</p>
+  <form method="dialog"><button class="principal">Entendido</button></form>
+</dialog>
+<noscript><p style="padding:1rem">El juego necesita JavaScript.</p></noscript>
+
+<script>
+"use strict";
+
+// Marcador: cambiar por la dirección del repositorio cuando exista.
+const URL_REPOSITORIO = "#";
+
+const DECISIONES = {
+  lanzar_b: "Lanzar B",
+  quedarse_con_a: "Quedarte con A",
+  seguir_probando: "Seguir probando",
+  algo_falla: "Algo falla en el test"
+};
+
+const PERFILES = {
+  Impulsivo: "Lanzaste B en 2 o más rondas donde no era la mejor decisión. Antes de lanzar, mira cuántos datos hay y cómo se hizo la prueba.",
+  Cauteloso: "En 3 o más rondas elegiste seguir probando o quedarte con A cuando había una decisión mejor. Esperar también tiene un costo.",
+  Equilibrado: "No caíste de forma repetida ni en lanzar demasiado pronto ni en frenar de más."
+};
+
+const juego = document.getElementById("juego");
+let casos = [];
+let actual = 0;
+let respuestas = [];
+
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const num = (x, d) => x.toFixed(d).replace(".", ",");
+const conSigno = (x, d) => (x > 0 ? "+" : "") + num(x, d);
+const mayuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
+const puntosTexto = n => (n > 0 ? "+" : "−") + Math.abs(n) + " puntos";
+
+function formatoP(p) {
+  if (p < 0.0001) return "menor que 0,0001";
+  return num(p, p < 0.1 ? 3 : 2);
+}
+
+const trazo = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+const ICONOS = {
+  matraz: trazo("M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"),
+  ayuda: trazo("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.6M12 17h.01"),
+  bandera: trazo("M5 21V4M5 4h12l-2 4 2 4H5"),
+  cohete: trazo("M5 15c-1.5 1-2 5-2 5s4-.5 5-2M9 15l-3-3c2-5 6-9 14-9 0 8-4 12-9 14l-2-2zM15 9h.01"),
+  escudo: trazo("M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"),
+  reloj: trazo("M6 3h12M6 21h12M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"),
+  bicho: trazo("M8 9h8v6a4 4 0 0 1-8 0zM9 9a3 3 0 0 1 6 0M4 13h4M16 13h4M5 7l3 3M19 7l-3 3M5 20l3-3M19 20l-3-3"),
+  flecha: trazo("M5 12h14M13 6l6 6-6 6"),
+  atras: trazo("M19 12H5M11 6l-6 6 6 6")
+};
+
+const OPCIONES = {
+  lanzar_b: { icono: "cohete", color: "lima", ayuda: "Aplicar la variante B al 100%" },
+  quedarse_con_a: { icono: "escudo", color: "rosa", ayuda: "Mantener la versión actual" },
+  seguir_probando: { icono: "reloj", color: "", ayuda: "Recoger más muestra antes de decidir" },
+  algo_falla: { icono: "bicho", color: "", ayuda: "Hay un sesgo o error en la medición" }
+};
+
+function barraSuperior() {
+  const enRonda = actual >= 0 && actual < casos.length;
+  const pasos = casos.map((_, i) =>
+    '<span class="' + (i === actual ? "actual" : i < respuestas.length ? "hecho" : "") + '"></span>').join("");
+  return '<header class="barra-superior">' +
+    '<button type="button" class="inicio" data-inicio title="Volver al inicio y empezar de nuevo">' +
+    '<span class="logo">' + ICONOS.matraz + '</span><span class="marca">¿Lanzarías la variante B?</span></button>' +
+    (enRonda ? '<span class="progreso">Ronda ' + (actual + 1) + " de " + casos.length +
+      '<span class="avance" aria-hidden="true">' + pasos + "</span></span>" : "") +
+    '<span class="derecha">' +
+    (actual > 0 ? '<button type="button" class="pildora" data-atras>' + ICONOS.atras + "Atrás</button>" : "") +
+    '<button type="button" class="pildora" data-reglas>' + ICONOS.ayuda + "Reglas</button>" +
+    '<span class="pildora puntos">Puntos: ' + String(total()).replace("-", "−") + "</span></span></header>";
+}
+
+// Pinta la pantalla; "foco" es el título que recibe el foco.
+function mostrar(html, foco) {
+  juego.innerHTML = barraSuperior() + '<div class="pantalla">' + html + "</div>";
+  juego.querySelector("[data-inicio]").addEventListener("click", () => inicio());
+  const atras = juego.querySelector("[data-atras]");
+  if (atras) atras.addEventListener("click", () => ir(actual - 1));
+  juego.querySelector("[data-reglas]").addEventListener("click", () => document.getElementById("reglas").showModal());
+  window.scrollTo(0, 0);
+  const titulo = juego.querySelector(foco || "h1, h2");
+  if (titulo) {
+    titulo.tabIndex = -1;
+    titulo.focus({ preventScroll: true });
+    // En pantallas estrechas el panel queda debajo de los datos: se desplaza hasta él.
+    if (foco && window.matchMedia("(max-width: 61.99rem)").matches) titulo.closest(".veredicto, .decision").scrollIntoView();
+  }
+}
+
+function alPulsar(selector, accion) {
+  juego.querySelectorAll(selector).forEach(el => el.addEventListener("click", () => accion(el)));
+}
+
+// Muestra la ronda i. Si ya se respondió, sale la revelación: se repasa, pero no se cambia la respuesta.
+function ir(i) {
+  actual = i;
+  if (respuestas[i]) revelacion(); else ronda();
+}
+
+const total = () => respuestas.reduce((s, r) => s + r.puntos, 0);
+
+/* ---------- Inicio ---------- */
+function inicio() {
+  actual = -1;
+  respuestas = [];
+  mostrar(
+    '<section class="tarjeta sola">' +
+    '<span class="etiqueta lima">Juego de A/B testing</span>' +
+    '<h1 style="margin-top:.7rem">¿Lanzarías la variante B?</h1>' +
+    "<p>En una prueba A/B, una empresa compara dos versiones de algo, por ejemplo el asunto de un correo o el texto de un botón. " +
+    "La mitad de las personas ve la versión A y la otra mitad ve la versión B, repartidas al azar. Después se compara qué versión funcionó mejor.</p>" +
+    "<p>Vas a ver " + casos.length + " pruebas basadas en situaciones realistas. En cada una, mira los datos y decide: ¿lanzarías la variante B?</p>" +
+    "<p>Mejor decisión: +10 puntos. Decisión aceptable: +5. Cualquier otra: −10.</p>" +
+    '<p class="nota">Las situaciones son inventadas y los datos son simulados. No son resultados de ninguna empresa.</p>' +
+    '<button class="principal" id="empezar">Empezar</button></section>'
+  );
+  alPulsar("#empezar", () => ir(0));
+}
+
+/* ---------- Datos de una ronda ---------- */
+// Las diferencias van siempre en "puntos"; las tasas, en "%".
+function formatos(c) {
+  const dec = Math.abs(c.dif_pp) < 1 ? 2 : 1;
+  const decTasa = Math.abs(c.dif_pp) < 0.2 ? 2 : 1;
+  return {
+    tasaA: num(c.tasa_a_pct, decTasa) + "%",
+    tasaB: num(c.tasa_b_pct, decTasa) + "%",
+    dif: conSigno(c.dif_pp, dec) + " puntos",
+    rango: "de " + conSigno(c.ic95_pp[0], dec) + " a " + conSigno(c.ic95_pp[1], dec) + " puntos"
+  };
+}
+
+function estadisticas(c, conTasas) {
+  const f = formatos(c);
+  return '<ul class="cifras">' +
+    (conTasas ? "<li>Tasa de A: <b>" + f.tasaA + "</b></li><li>Tasa de B: <b>" + f.tasaB + "</b></li>" : "") +
+    "<li>Diferencia entre B y A: <b>" + f.dif + "</b></li>" +
+    "<li>Rango probable de la diferencia (intervalo del 95%): <b>" + f.rango + "</b></li>" +
+    "<li>p-valor: <b>" + formatoP(c.p_valor) + "</b></li></ul>";
+}
+
+const AYUDA =
+  "<details><summary>¿Qué significan estos números?</summary>" +
+  "<p><b>Puntos:</b> puntos porcentuales. Pasar de 10% a 12% es subir 2 puntos.</p>" +
+  "<p><b>p-valor:</b> si no hubiera ningún efecto real, la probabilidad de ver una diferencia así o mayor por azar. " +
+  "Normalmente se llama significativa cuando es menor que 0,05.</p>" +
+  "<p><b>Rango probable de la diferencia (intervalo del 95%):</b> las diferencias entre B y A que son compatibles con los datos.</p></details>";
+
+// Tarjeta izquierda: la situación y los datos. "indices" son los tramos visibles.
+function tarjetaDatos(caso, indices, titulo) {
+  const s = caso.situacion;
+  // Todas las barras de la ronda usan la misma escala y empiezan en cero.
+  const tope = 1.25 * Math.max(...caso.calculos.tramos.flatMap(t => [t.tasa_a_pct, t.tasa_b_pct]));
+  const primero = caso.datos.tramos[indices[0]];
+  const calculo = caso.calculos.tramos[indices[0]];
+  const version = (letra, texto) => {
+    const d = primero[letra.toLowerCase()];
+    const tasa = calculo["tasa_" + letra.toLowerCase() + "_pct"];
+    const tasaTexto = formatos(calculo)["tasa" + letra];
+    return '<article class="version' + (letra === "B" ? " es-b" : "") + '">' +
+      '<header><span class="etiqueta ' + (letra === "B" ? "lima" : "rosa") + '">Versión ' + letra + "</span>" +
+      "<span>" + miles(d.conversiones) + " de " + miles(d.visitas) + "</span></header>" +
+      '<p class="descripcion">' + esc(texto) + "</p>" +
+      '<div class="medida"><span>Tasa de ' + letra + ":</span> <b>" + tasaTexto + "</b></div>" +
+      '<span class="carril" aria-hidden="true"><span class="barra" style="width:' + (100 * tasa / tope) + '%"></span></span></article>';
+  };
+
+  let avisos = "";
+  if (caso.datos.metricas) {
+    avisos = '<div class="aviso"><b>Se miraron ' + caso.datos.metricas.length + " métricas.</b> Aquí ves la única que salió significativa.</div>";
+  }
+  const plan = caso.datos.reparto_planeado;
+  if (plan) {
+    avisos = '<div class="aviso"><b>Reparto de las visitas.</b> Planeado: ' + (100 * plan.a) + "% para A y " + (100 * plan.b) +
+      "% para B. Real: " + miles(primero.a.visitas) + " visitas en A y " + miles(primero.b.visitas) + " en B.</div>";
+  }
+
+  const resto = indices.slice(1).map(i => {
+    const d = caso.datos.tramos[i];
+    const c = caso.calculos.tramos[i];
+    const lado = letra => {
+      const l = letra.toLowerCase();
+      return "Tasa de " + letra + ": <b>" + formatos(c)["tasa" + letra] + "</b> (" + miles(d[l].conversiones) + " de " + miles(d[l].visitas) + ")";
+    };
+    return '<section class="numeros"><h3>' + esc(d.nombre) + '</h3><p class="tasas">' + lado("A") + "<br>" + lado("B") + "</p>" +
+      estadisticas(c) + "</section>";
+  }).join("");
+
+  return '<section class="tarjeta">' +
+    '<div class="encabezado"><span class="etiqueta rosa">Ronda ' + caso.id + " · " + esc(s.categoria) + "</span>" +
+    '<span class="exito">' + ICONOS.bandera + "<span>Éxito: <b>" + esc(s.metrica) + "</b></span></span></div>" +
+    "<h1>" + esc(titulo || s.titulo) + "</h1>" +
+    '<p class="contexto">' + esc(s.contexto) + "</p>" + avisos +
+    '<div class="versiones">' + version("A", s.version_a) + version("B", s.version_b) + "</div>" +
+    '<section class="numeros">' + (caso.datos.tramos.length > 1 ? "<h3>" + esc(primero.nombre) + "</h3>" : "") +
+    estadisticas(calculo) +
+    '<div class="pie">' + AYUDA + "<span>n = " + miles(primero.a.visitas + primero.b.visitas) + "</span></div></section>" +
+    resto + "</section>";
+}
+
+const mesa = (izquierda, derecha) =>
+  '<div class="mesa">' + izquierda + '<aside class="decision">' + derecha + "</aside></div>";
+
+const indicesDe = caso => caso.id === 4 ? [0] : caso.datos.tramos.map((_, i) => i);
+
+/* ---------- Pantalla de ronda ---------- */
+function ronda() {
+  const caso = casos[actual];
+  const opciones = Object.entries(OPCIONES).map(([clave, o]) =>
+    '<button type="button" class="opcion" data-decision="' + clave + '"><span class="icono ' + o.color + '">' + ICONOS[o.icono] + "</span>" +
+    "<span><strong>" + DECISIONES[clave] + "</strong><small>" + o.ayuda + "</small></span>" + ICONOS.flecha + "</button>").join("");
+
+  mostrar(mesa(
+    tarjetaDatos(caso, indicesDe(caso)),
+    '<span class="etiqueta lima">Tu decisión</span><h2 style="margin-top:.5rem">¿Qué haces?</h2>' +
+    "<p>Elige una opción. Verás el resultado aquí mismo, sin cambiar de página.</p>" +
+    '<div class="opciones">' + opciones + "</div>"
+  ));
+  alPulsar("[data-decision]", boton => decidir(boton.dataset.decision));
+}
+
+function decidir(decision) {
+  const caso = casos[actual];
+  const v = caso.verdad;
+  const tipo = decision === v.mejor_decision ? "bien" : v.aceptables.includes(decision) ? "medio" : "mal";
+  respuestas.push({ decision, tipo, puntos: { bien: 10, medio: 5, mal: -10 }[tipo] });
+  if (caso.id === 4) segundaPantalla(); else revelacion();
+}
+
+/* ---------- Ronda 4, día 14 ---------- */
+function segundaPantalla() {
+  const caso = casos[actual];
+  mostrar(mesa(
+    tarjetaDatos(caso, [1], caso.situacion.titulo + ": día 14"),
+    '<span class="etiqueta lima">Día 14</span><h2 style="margin-top:.5rem">Así terminó</h2>' +
+    "<p>" + esc(caso.situacion.texto_dia_14) + "</p>" +
+    '<button class="principal" id="ver">Ver qué pasaba</button>'
+  ));
+  alPulsar("#ver", () => revelacion());
+}
+
+/* ---------- Revelación ---------- */
+// Ronda 5: cada semana y el total, para A y B.
+function tablaSemanas(caso) {
+  const celda = d => '<td class="num">' + num(100 * d.conversiones / d.visitas, 1) + "%<small>" +
+    miles(d.conversiones) + " de " + miles(d.visitas) + "</small></td>";
+  const [total, ...semanas] = caso.datos.tramos;
+  return "<table><thead><tr><th>Periodo</th><th>Tasa de A</th><th>Tasa de B</th></tr></thead><tbody>" +
+    [...semanas, total].map(t => '<tr><th scope="row">' + esc(t.nombre) + "</th>" + celda(t.a) + celda(t.b) + "</tr>").join("") +
+    "</tbody></table>";
+}
+
+function textoDecision(caso, clave) {
+  if (caso.id === 4 && clave === "seguir_probando") return "Seguir probando hasta el día 14";
+  return DECISIONES[clave];
+}
+
+function enlace(f) {
+  return '<li><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.titulo) + "</a></li>";
+}
+
+// Ronda 8: la comprobación del reparto va antes que las conversiones.
+function bloqueReparto(b) {
+  if (!b) return "";
+  const parrafos = lista => lista.map(t => "<p>" + esc(t) + "</p>").join("");
+  return '<section class="hoja"><h3 style="margin-top:0">' + esc(b.titulo) + "</h3>" + parrafos(b.antes) +
+    '<p class="alerta">' + esc(b.resultado) + "</p>" + parrafos(b.despues) + "</section>";
+}
+
+function resultadosEstadisticos(caso) {
+  let html = caso.calculos.tramos.map(c =>
+    '<section class="numeros">' + (caso.calculos.tramos.length > 1 || caso.datos.metricas ? "<h3>" + esc(c.nombre) + "</h3>" : "") +
+    estadisticas(c, true) + '<p style="margin:.6rem 0 0">' + esc(mayuscula(c.conclusion)) + ".</p></section>").join("");
+
+  if (caso.calculos.p_valores_metricas) {
+    html += "<details><summary>Ver las " + caso.calculos.p_valores_metricas.length + " métricas</summary>" +
+      "<table><thead><tr><th>Métrica</th><th>p-valor</th></tr></thead><tbody>" +
+      caso.calculos.p_valores_metricas.map(m =>
+        "<tr><td>" + esc(m.nombre) + '</td><td class="num">' + formatoP(m.p_valor) + "</td></tr>").join("") +
+      "</tbody></table></details>";
+  }
+  return html;
+}
+
+function revelacion() {
+  const caso = casos[actual];
+  const r = respuestas[actual];
+  const rev = caso.revelacion;
+  const titulos = { bien: "Buena decisión", medio: "Decisión aceptable", mal: "No era la mejor" };
+  const ultima = actual === casos.length - 1;
+  const dia14 = caso.id === 4;
+
+  mostrar(mesa(
+    tarjetaDatos(caso, dia14 ? [1] : indicesDe(caso), dia14 ? caso.situacion.titulo + ": día 14" : ""),
+    '<div class="veredicto ' + r.tipo + '"><h2>' + titulos[r.tipo] + ": " + puntosTexto(r.puntos) + "</h2>" +
+    "<p>Elegiste: " + DECISIONES[r.decision] + ".<br>Mejor decisión: <b>" +
+    textoDecision(caso, caso.verdad.mejor_decision) + "</b>.</p>" +
+    '<p class="leccion">Lección de la ronda ' + caso.id + ": " + esc(caso.leccion) + "</p></div>" +
+    '<div class="hoja">' +
+    "<p><b>Lo que pasaba en realidad:</b> " + esc(caso.verdad.efecto_real.replace(/ pp\b/g, " puntos").replace(/\+1 puntos/g, "+1 punto")) + ".</p>" +
+    rev.explicacion.split("\n").map(linea => "<p>" + esc(linea) + "</p>").join("") +
+    (caso.id === 5 ? tablaSemanas(caso) : "") +
+    '<p class="practica"><small>Buena práctica</small>' + esc(rev.buena_practica) + "</p></div>" +
+    bloqueReparto(rev.prueba_reparto) +
+    '<details class="hoja mas"><summary>Ver los números y la fuente</summary>' + resultadosEstadisticos(caso) +
+    "<h3>Para comprobarlo</h3>" +
+    '<ul class="lista">' + enlace(rev.fuente) + (rev.fuente_extra ? enlace(rev.fuente_extra) : "") + "</ul></details>" +
+    '<div class="fijo"><button class="principal" id="siguiente">' + (ultima ? "Ver mi resultado" : "Siguiente ronda") + "</button></div>"
+  ), ".veredicto h2");
+  alPulsar("#siguiente", () => {
+    if (ultima) final(); else ir(actual + 1);
+  });
+}
+
+/* ---------- Final ---------- */
+function perfil() {
+  let lanzamientos = 0;
+  let frenos = 0;
+  respuestas.forEach((r, i) => {
+    if (r.decision === casos[i].verdad.mejor_decision) return;
+    if (r.decision === "lanzar_b") lanzamientos++;
+    if (r.decision === "seguir_probando" || r.decision === "quedarse_con_a") frenos++;
+  });
+  if (lanzamientos >= 2) return "Impulsivo"; // gana si se cumplen los dos perfiles
+  if (frenos >= 3) return "Cauteloso";
+  return "Equilibrado";
+}
+
+function listaRondas(tipo) {
+  return casos.filter((_, i) => respuestas[i].tipo === tipo).map(c =>
+    "<li><b>Ronda " + c.id + ":</b> " + esc(c.leccion) + ". Mejor decisión: " +
+    textoDecision(c, c.verdad.mejor_decision) + ".</li>").join("");
+}
+
+function final() {
+  actual = casos.length;
+  const nombre = perfil();
+  const falladas = listaRondas("mal");
+  const aceptables = listaRondas("medio");
+  const maximo = 10 * casos.length;
+
+  mostrar(
+    '<section class="tarjeta sola"><h1>Tu perfil: ' + nombre + "</h1>" +
+    '<p class="puntuacion">' + total() + " <small>de " + maximo + " puntos</small></p>" +
+    "<p>" + PERFILES[nombre] + "</p>" +
+    "<h3>Rondas falladas</h3>" +
+    (falladas ? '<ul class="lista">' + falladas + "</ul>" : "<p>Ninguna.</p>") +
+    (aceptables ? '<h3>Aceptables, pero había una mejor</h3><ul class="lista">' + aceptables + "</ul>" : "") +
+    "<h3>Lista de comprobación de un buen test A/B</h3>" +
+    "<table><thead><tr><th>Ronda</th><th>Error que se evita</th><th>Buena práctica</th></tr></thead><tbody>" +
+    casos.map(c => '<tr><td class="num">' + c.id + "</td><td>" + esc(c.revelacion.error_que_se_evita) +
+      "</td><td>" + esc(c.revelacion.buena_practica) + "</td></tr>").join("") +
+    "</tbody></table>" +
+    '<p class="nota" style="margin-top:.8rem">El reparto no tiene que ser siempre 50/50. Lo que importa es que coincida con el que planeaste y que la asignación sea al azar.</p>' +
+    '<button class="principal" id="repetir">Jugar de nuevo</button>' +
+    '<footer><a href="' + URL_REPOSITORIO + '">Cómo se hizo</a></footer></section>'
+  );
+  alPulsar("#repetir", () => inicio());
+}
+
+/* ---------- Carga ---------- */
+fetch("../data/casos.json")
+  .then(respuesta => {
+    if (!respuesta.ok) throw new Error(respuesta.status);
+    return respuesta.json();
+  })
+  .then(datos => { casos = datos; inicio(); })
+  .catch(() => {
+    juego.innerHTML = ('<section class="tarjeta sola"><h2>No se pudieron cargar los casos</h2>' +
+      "<p>Si abriste el archivo con doble clic, inicia un servidor desde la raíz del proyecto con " +
+      "<code>python -m http.server</code> y entra en <code>http://localhost:8000/app/</code>.</p></section>");
+  });
+</script>
+</body>
+</html>

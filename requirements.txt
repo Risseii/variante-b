@@ -1,0 +1,7 @@
+# Cálculos (las versiones fijas aseguran que las simulaciones salgan igual)
+numpy==2.2.4
+pandas==2.2.3
+scipy==1.16.3
+
+# Solo para abrir y ejecutar el notebook
+jupyterlab

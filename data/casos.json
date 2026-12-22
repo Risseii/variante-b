@@ -1,0 +1,907 @@
+[
+  {
+    "id": 1,
+    "leccion": "Ruido con muestra pequeña",
+    "situacion": {
+      "contexto": "Correo de ventas a 400 contactos nuevos (200 por versión).",
+      "version_a": "Asunto: “Propuesta de colaboración”",
+      "version_b": "Asunto: “¿Hablamos 15 minutos esta semana?”",
+      "metrica": "Abrieron el correo",
+      "categoria": "Email marketing",
+      "titulo": "Asunto del correo de ventas"
+    },
+    "datos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "a": {
+            "visitas": 200,
+            "conversiones": 24
+          },
+          "b": {
+            "visitas": 200,
+            "conversiones": 32
+          }
+        }
+      ]
+    },
+    "calculos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "tasa_a_pct": 12.0,
+          "tasa_b_pct": 16.0,
+          "dif_pp": 4.0,
+          "p_valor": 0.249,
+          "ic95_pp": [
+            -2.78951,
+            10.7895
+          ],
+          "conclusion": "no hay evidencia suficiente para rechazar H0"
+        }
+      ],
+      "simulacion": {
+        "semilla": 2026,
+        "tests": 10000,
+        "frecuencias": [
+          {
+            "caso": "1",
+            "que": "resultado como el observado",
+            "veces": 2424
+          },
+          {
+            "caso": "1",
+            "que": "p < 0,05",
+            "veces": 469
+          }
+        ]
+      },
+      "tamano_muestra_por_version": 1181
+    },
+    "verdad": {
+      "efecto_real": "Sin efecto",
+      "mejor_decision": "seguir_probando",
+      "aceptables": [
+        "quedarse_con_a"
+      ]
+    },
+    "revelacion": {
+      "explicacion": "B se abrió más (16% contra 12%), pero sin efecto real una diferencia así sale por azar 1 de cada 4 veces (p = 0,25): no hay evidencia suficiente para rechazar H0.\nPara detectar con fiabilidad una diferencia real de 4 puntos harían falta unas 1.180 personas por versión, no 200.",
+      "error_que_se_evita": "Decidir con pocos datos",
+      "buena_practica": "Calcular antes cuánta gente necesitas",
+      "fuente": {
+        "titulo": "OpenStax, Introducción a la estadística, sección 9.4",
+        "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-4-eventos-poco-comunes-la-muestra-decision-y-conclusion"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "leccion": "Una victoria real",
+    "situacion": {
+      "contexto": "Página de registro de una app (5.000 visitas por versión). Cambiar el texto del botón no cuesta casi nada.",
+      "version_a": "Botón: “Empieza gratis”",
+      "version_b": "Botón: “Crear mi cuenta”",
+      "metrica": "Se registraron",
+      "categoria": "Registro en app",
+      "titulo": "Botón de la página de registro"
+    },
+    "datos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "a": {
+            "visitas": 5000,
+            "conversiones": 500
+          },
+          "b": {
+            "visitas": 5000,
+            "conversiones": 590
+          }
+        }
+      ]
+    },
+    "calculos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "tasa_a_pct": 10.0,
+          "tasa_b_pct": 11.8,
+          "dif_pp": 1.8,
+          "p_valor": 0.00387755,
+          "ic95_pp": [
+            0.578906,
+            3.02109
+          ],
+          "conclusion": "se rechaza H0"
+        }
+      ],
+      "simulacion": {
+        "semilla": 2026,
+        "tests": 10000,
+        "frecuencias": [
+          {
+            "caso": "2",
+            "que": "resultado como el observado",
+            "veces": 5054
+          },
+          {
+            "caso": "2",
+            "que": "p < 0,05",
+            "veces": 8225
+          }
+        ]
+      }
+    },
+    "verdad": {
+      "efecto_real": "B mejora +1,8 pp",
+      "mejor_decision": "lanzar_b",
+      "aceptables": []
+    },
+    "revelacion": {
+      "explicacion": "La ventaja de B (+1,8 puntos) es difícil de explicar solo por azar: p = 0,004 y todo el rango probable de la diferencia entre B y A está por encima de cero.\nLos datos justificaban lanzar B, y además el efecto era real.",
+      "error_que_se_evita": "Decidir solo por quien tiene más",
+      "buena_practica": "Mirar el p-valor y el intervalo, no solo la diferencia",
+      "fuente": {
+        "titulo": "OpenStax, Introducción a la estadística, sección 9.4",
+        "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-4-eventos-poco-comunes-la-muestra-decision-y-conclusion"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "leccion": "Significativo no es importante",
+    "situacion": {
+      "contexto": "Una tienda online prueba un carrito nuevo de una sola página (500.000 visitas por versión). Implementar el carrito nuevo cuesta 3 semanas de trabajo de un equipo. Por eso, antes de empezar, la tienda decidió que solo lo lanzaría si B supera a A en al menos 0,5 puntos de compra: por ejemplo, pasar de 10,0% a 10,5%.",
+      "version_a": "Carrito actual",
+      "version_b": "Carrito nuevo de una sola página",
+      "metrica": "Terminaron la compra",
+      "categoria": "Tienda online",
+      "titulo": "Carrito de compra"
+    },
+    "datos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "a": {
+            "visitas": 500000,
+            "conversiones": 50000
+          },
+          "b": {
+            "visitas": 500000,
+            "conversiones": 50700
+          }
+        }
+      ]
+    },
+    "calculos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "tasa_a_pct": 10.0,
+          "tasa_b_pct": 10.14,
+          "dif_pp": 0.14,
+          "p_valor": 0.0200125,
+          "ic95_pp": [
+            0.0220375,
+            0.257962
+          ],
+          "conclusion": "se rechaza H0"
+        }
+      ],
+      "simulacion": {
+        "semilla": 2026,
+        "tests": 10000,
+        "frecuencias": [
+          {
+            "caso": "3",
+            "que": "resultado como el observado",
+            "veces": 5051
+          },
+          {
+            "caso": "3",
+            "que": "p < 0,05",
+            "veces": 6465
+          }
+        ]
+      }
+    },
+    "verdad": {
+      "efecto_real": "B mejora +0,14 pp",
+      "mejor_decision": "quedarse_con_a",
+      "aceptables": []
+    },
+    "revelacion": {
+      "explicacion": "B vende un poco más: 0,14 puntos por encima de A, con p = 0,02. Ese p-valor dice que, si los dos carritos vendieran lo mismo, una diferencia así saldría solo 2 de cada 100 veces; por eso B probablemente sí es mejor. Pero significativo no quiere decir grande: con 500.000 visitas, hasta una mejora mínima sale significativa. La diferencia real entre B y A está probablemente entre 0,02 y 0,26 puntos, así que ni en el mejor caso llega a los 0,5 puntos que la tienda pidió. Por eso no compensa lanzar B.",
+      "error_que_se_evita": "Lanzar algo significativo pero minúsculo",
+      "buena_practica": "Definir antes qué mejora mínima justifica el costo",
+      "fuente": {
+        "titulo": "LibreTexts Español, Pruebas de significación",
+        "url": "https://espanol.libretexts.org/Bookshelves/Estadisticas/Estadisticas_Introductorias/Libro%3A_Estad%C3%ADsticas_Introductorias_(Carril)/11%3A_L%C3%B3gica_de_las_pruebas_de_hip%C3%B3tesis/11.02%3A_Pruebas_de_significaci%C3%B3n"
+      },
+      "fuente_extra": {
+        "titulo": "Nielsen Norman Group, What Is Practical Significance (en inglés)",
+        "url": "https://www.nngroup.com/articles/practical-significance/"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "leccion": "Mirar antes de tiempo",
+    "situacion": {
+      "contexto": "Mensaje push de una app de comida a domicilio. La prueba está planeada para 14 días.",
+      "version_a": "Texto: “Olvidaste algo en tu carrito”",
+      "version_b": "Texto: “Tu carrito caduca hoy”",
+      "metrica": "Abrieron la app en la hora siguiente",
+      "texto_dia_14": "El test siguió hasta el día 14, como estaba planeado. Así terminó.",
+      "categoria": "Notificaciones push",
+      "titulo": "Mensaje de la app de comida"
+    },
+    "datos": {
+      "tramos": [
+        {
+          "nombre": "Día 3",
+          "a": {
+            "visitas": 1500,
+            "conversiones": 150
+          },
+          "b": {
+            "visitas": 1500,
+            "conversiones": 192
+          }
+        },
+        {
+          "nombre": "Día 14",
+          "a": {
+            "visitas": 7000,
+            "conversiones": 700
+          },
+          "b": {
+            "visitas": 7000,
+            "conversiones": 735
+          }
+        }
+      ]
+    },
+    "calculos": {
+      "tramos": [
+        {
+          "nombre": "Día 3",
+          "tasa_a_pct": 10.0,
+          "tasa_b_pct": 12.8,
+          "dif_pp": 2.8,
+          "p_valor": 0.015831,
+          "ic95_pp": [
+            0.527704,
+            5.0723
+          ],
+          "conclusion": "se rechaza H0"
+        },
+        {
+          "nombre": "Día 14",
+          "tasa_a_pct": 10.0,
+          "tasa_b_pct": 10.5,
+          "dif_pp": 0.5,
+          "p_valor": 0.329426,
+          "ic95_pp": [
+            -0.504797,
+            1.5048
+          ],
+          "conclusion": "no hay evidencia suficiente para rechazar H0"
+        }
+      ],
+      "simulacion": {
+        "semilla": 2026,
+        "tests": 10000,
+        "frecuencias": [
+          {
+            "caso": "4 (día 3)",
+            "que": "resultado como el observado",
+            "veces": 122
+          },
+          {
+            "caso": "4 (día 3)",
+            "que": "p < 0,05",
+            "veces": 489
+          },
+          {
+            "caso": "4 (día 14)",
+            "que": "resultado como el observado",
+            "veces": 3261
+          },
+          {
+            "caso": "4 (día 14)",
+            "que": "p < 0,05",
+            "veces": 491
+          },
+          {
+            "caso": "4",
+            "que": "p < 0,05 el día 3 o el día 14 (mirar dos veces)",
+            "veces": 895
+          }
+        ]
+      }
+    },
+    "verdad": {
+      "efecto_real": "Sin efecto",
+      "mejor_decision": "seguir_probando",
+      "aceptables": [
+        "quedarse_con_a"
+      ]
+    },
+    "revelacion": {
+      "explicacion": "El día 3, B parecía ganar (p = 0,016). Con 14 días de datos, la ventaja casi desapareció: p = 0,33, sin evidencia suficiente para rechazar H0. En realidad los dos mensajes funcionaban igual, y la ventaja inicial fue suerte. Si decides antes de la fecha planeada, aumentas las falsas alarmas: mirar el día 3 y el día 14 las sube de cerca del 5% al 9%.",
+      "error_que_se_evita": "Mirar los resultados antes de tiempo",
+      "buena_practica": "Fijar de antemano cuánto dura la prueba y no decidir antes",
+      "fuente": {
+        "titulo": "Evan Miller, How Not To Run an A/B Test (en inglés)",
+        "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "leccion": "Paradoja de Simpson al cambiar el reparto durante la prueba",
+    "situacion": {
+      "contexto": "Página de reservas de un hotel. La semana 1 fue temporada alta y la semana 2, temporada baja. Por precaución, B recibió el 20% del tráfico en la semana 1 y el 80% en la semana 2.",
+      "version_a": "Página de reservas actual",
+      "version_b": "Página con fotos más grandes",
+      "metrica": "Hicieron una reserva",
+      "categoria": "Reservas de hotel",
+      "titulo": "Fotos de la página de reservas"
+    },
+    "datos": {
+      "tramos": [
+        {
+          "nombre": "Total",
+          "a": {
+            "visitas": 5000,
+            "conversiones": 850
+          },
+          "b": {
+            "visitas": 5000,
+            "conversiones": 460
+          }
+        },
+        {
+          "nombre": "Semana 1 (temporada alta)",
+          "a": {
+            "visitas": 4000,
+            "conversiones": 800
+          },
+          "b": {
+            "visitas": 1000,
+            "conversiones": 220
+          }
+        },
+        {
+          "nombre": "Semana 2 (temporada baja)",
+          "a": {
+            "visitas": 1000,
+            "conversiones": 50
+          },
+          "b": {
+            "visitas": 4000,
+            "conversiones": 240
+          }
+        }
+      ]
+    },
+    "calculos": {
+      "tramos": [
+        {
+          "nombre": "Total",
+          "tasa_a_pct": 17.0,
+          "tasa_b_pct": 9.2,
+          "dif_pp": -7.8,
+          "p_valor": 6.6503e-31,
+          "ic95_pp": [
+            -9.11372,
+            -6.48628
+          ],
+          "conclusion": "se rechaza H0"
+        },
+        {
+          "nombre": "Semana 1 (temporada alta)",
+          "tasa_a_pct": 20.0,
+          "tasa_b_pct": 22.0,
+          "dif_pp": 2.0,
+          "p_valor": 0.16038,
+          "ic95_pp": [
+            -0.851057,
+            4.85106
+          ],
+          "conclusion": "no hay evidencia suficiente para rechazar H0"
+        },
+        {
+          "nombre": "Semana 2 (temporada baja)",
+          "tasa_a_pct": 5.0,
+          "tasa_b_pct": 6.0,
+          "dif_pp": 1.0,
+          "p_valor": 0.226257,
+          "ic95_pp": [
+            -0.538291,
+            2.53829
+          ],
+          "conclusion": "no hay evidencia suficiente para rechazar H0"
+        }
+      ],
+      "simulacion": {
+        "semilla": 2026,
+        "tests": 10000,
+        "frecuencias": [
+          {
+            "caso": "5 (total)",
+            "que": "resultado como el observado",
+            "veces": 5037
+          },
+          {
+            "caso": "5 (total)",
+            "que": "el total dice que gana A",
+            "veces": 10000
+          },
+          {
+            "caso": "5",
+            "que": "B gana en las dos semanas",
+            "veces": 8164
+          }
+        ]
+      }
+    },
+    "verdad": {
+      "efecto_real": "B mejora +2 pp en la semana 1 (temporada alta) y +1 pp en la semana 2 (temporada baja)",
+      "mejor_decision": "algo_falla",
+      "aceptables": [
+        "seguir_probando"
+      ]
+    },
+    "revelacion": {
+      "explicacion": "B gana en las dos semanas: 22% contra 20% en la semana 1 (temporada alta) y 6% contra 5% en la semana 2 (temporada baja). Aun así, en el total pierde (9,2% contra 17%), porque 4.000 de sus 5.000 visitas llegaron en la semana 2 (temporada baja), cuando casi nadie reserva. A recibió la mayoría de sus visitas en la semana 1 (temporada alta). Como los grupos no vivieron las mismas semanas, el total engaña: hay que mantener el mismo reparto toda la prueba o comparar semana por semana.",
+      "error_que_se_evita": "Cambiar el reparto a mitad de la prueba",
+      "buena_practica": "Mantener el mismo reparto toda la prueba o analizar cada periodo por separado",
+      "fuente": {
+        "titulo": "Stanford Encyclopedia of Philosophy, Simpson’s Paradox (en inglés)",
+        "url": "https://plato.stanford.edu/entries/paradox-simpson/"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "leccion": "Sin efecto también es respuesta",
+    "situacion": {
+      "contexto": "Curso online (10.000 visitas por versión).",
+      "version_a": "Portada con la foto de la profesora",
+      "version_b": "Portada con una ilustración",
+      "metrica": "Se inscribieron",
+      "categoria": "Curso online",
+      "titulo": "Portada del curso"
+    },
+    "datos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "a": {
+            "visitas": 10000,
+            "conversiones": 1000
+          },
+          "b": {
+            "visitas": 10000,
+            "conversiones": 1008
+          }
+        }
+      ]
+    },
+    "calculos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "tasa_a_pct": 10.0,
+          "tasa_b_pct": 10.08,
+          "dif_pp": 0.08,
+          "p_valor": 0.850698,
+          "ic95_pp": [
+            -0.753018,
+            0.913018
+          ],
+          "conclusion": "no hay evidencia suficiente para rechazar H0"
+        }
+      ],
+      "simulacion": {
+        "semilla": 2026,
+        "tests": 10000,
+        "frecuencias": [
+          {
+            "caso": "6",
+            "que": "resultado como el observado",
+            "veces": 8634
+          },
+          {
+            "caso": "6",
+            "que": "p < 0,05",
+            "veces": 511
+          }
+        ]
+      }
+    },
+    "verdad": {
+      "efecto_real": "Sin efecto",
+      "mejor_decision": "quedarse_con_a",
+      "aceptables": []
+    },
+    "revelacion": {
+      "explicacion": "La diferencia es de solo 0,08 puntos y no hay evidencia suficiente para rechazar H0 (p = 0,85). Lo que cambia respecto a la ronda 1 es el rango probable de la diferencia entre B y A: allí iba de -2,8 a +10,8 puntos y no sabíamos nada; aquí va de -0,75 a +0,91 puntos. Con 10.000 visitas por versión, los datos apuntan a que, si existe alguna diferencia entre B y A, es menor que 1 punto, así que no compensa cambiar la portada.",
+      "error_que_se_evita": "Seguir buscando un efecto que no aparece",
+      "buena_practica": "Aceptar “no se detecta efecto” como respuesta válida",
+      "fuente": {
+        "titulo": "OpenStax, Introducción a la estadística, sección 9.4",
+        "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-4-eventos-poco-comunes-la-muestra-decision-y-conclusion"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "leccion": "Métricas múltiples",
+    "situacion": {
+      "contexto": "Nueva pantalla de inicio de una app (5.000 usuarios por versión). Se miraron 20 métricas y aquí ves la única que salió significativa.",
+      "version_a": "Pantalla actual",
+      "version_b": "Pantalla rediseñada",
+      "metrica": "Clics en el botón de ayuda (1 de 20 métricas miradas)",
+      "categoria": "App móvil",
+      "titulo": "Nueva pantalla de inicio"
+    },
+    "datos": {
+      "tramos": [
+        {
+          "nombre": "Clics en el botón de ayuda",
+          "a": {
+            "visitas": 5000,
+            "conversiones": 469
+          },
+          "b": {
+            "visitas": 5000,
+            "conversiones": 535
+          }
+        }
+      ],
+      "usuarios_por_version": 5000,
+      "metricas": [
+        {
+          "nombre": "Clics en la sección Inicio",
+          "conversiones_a": 491,
+          "conversiones_b": 508
+        },
+        {
+          "nombre": "Clics en la sección Explorar",
+          "conversiones_a": 468,
+          "conversiones_b": 499
+        },
+        {
+          "nombre": "Clics en la sección Ofertas",
+          "conversiones_a": 501,
+          "conversiones_b": 474
+        },
+        {
+          "nombre": "Clics en la sección Mi perfil",
+          "conversiones_a": 532,
+          "conversiones_b": 508
+        },
+        {
+          "nombre": "Clics en la sección Notificaciones",
+          "conversiones_a": 477,
+          "conversiones_b": 478
+        },
+        {
+          "nombre": "Clics en el banner principal",
+          "conversiones_a": 487,
+          "conversiones_b": 508
+        },
+        {
+          "nombre": "Usuarios que hicieron una búsqueda",
+          "conversiones_a": 499,
+          "conversiones_b": 520
+        },
+        {
+          "nombre": "Usuarios que usaron un filtro",
+          "conversiones_a": 491,
+          "conversiones_b": 516
+        },
+        {
+          "nombre": "Usuarios que guardaron un favorito",
+          "conversiones_a": 501,
+          "conversiones_b": 509
+        },
+        {
+          "nombre": "Usuarios que compartieron contenido",
+          "conversiones_a": 476,
+          "conversiones_b": 506
+        },
+        {
+          "nombre": "Usuarios con más de 1 minuto en pantalla",
+          "conversiones_a": 488,
+          "conversiones_b": 486
+        },
+        {
+          "nombre": "Usuarios con más de 3 minutos en pantalla",
+          "conversiones_a": 521,
+          "conversiones_b": 489
+        },
+        {
+          "nombre": "Clics en el botón de ayuda",
+          "conversiones_a": 469,
+          "conversiones_b": 535
+        },
+        {
+          "nombre": "Usuarios que bajaron hasta la mitad de la pantalla",
+          "conversiones_a": 527,
+          "conversiones_b": 502
+        },
+        {
+          "nombre": "Usuarios que bajaron hasta el final",
+          "conversiones_a": 505,
+          "conversiones_b": 530
+        },
+        {
+          "nombre": "Usuarios con 2 o más sesiones",
+          "conversiones_a": 498,
+          "conversiones_b": 483
+        },
+        {
+          "nombre": "Usuarios con 5 o más sesiones",
+          "conversiones_a": 480,
+          "conversiones_b": 505
+        },
+        {
+          "nombre": "Usuarios que volvieron al día siguiente",
+          "conversiones_a": 525,
+          "conversiones_b": 503
+        },
+        {
+          "nombre": "Usuarios que abrieron el menú",
+          "conversiones_a": 503,
+          "conversiones_b": 509
+        },
+        {
+          "nombre": "Usuarios que activaron las notificaciones",
+          "conversiones_a": 525,
+          "conversiones_b": 535
+        }
+      ]
+    },
+    "calculos": {
+      "tramos": [
+        {
+          "nombre": "Clics en el botón de ayuda",
+          "tasa_a_pct": 9.38,
+          "tasa_b_pct": 10.7,
+          "dif_pp": 1.32,
+          "p_valor": 0.0280847,
+          "ic95_pp": [
+            0.142218,
+            2.49778
+          ],
+          "conclusion": "se rechaza H0"
+        }
+      ],
+      "simulacion": {
+        "semilla": 2026,
+        "tests": 10000,
+        "frecuencias": [
+          {
+            "caso": "7",
+            "que": "resultado como el observado",
+            "veces": 3824
+          },
+          {
+            "caso": "7",
+            "que": "al menos una métrica con p < 0,05",
+            "veces": 6520
+          },
+          {
+            "caso": "7",
+            "que": "alguna pasa Bonferroni (p < 0,0025)",
+            "veces": 501
+          }
+        ]
+      },
+      "p_valores_metricas": [
+        {
+          "nombre": "Clics en la sección Inicio",
+          "p_valor": 0.570769
+        },
+        {
+          "nombre": "Clics en la sección Explorar",
+          "p_valor": 0.294226
+        },
+        {
+          "nombre": "Clics en la sección Ofertas",
+          "p_valor": 0.362716
+        },
+        {
+          "nombre": "Clics en la sección Mi perfil",
+          "p_valor": 0.431742
+        },
+        {
+          "nombre": "Clics en la sección Notificaciones",
+          "p_valor": 0.972857
+        },
+        {
+          "nombre": "Clics en el banner principal",
+          "p_valor": 0.482953
+        },
+        {
+          "nombre": "Usuarios que hicieron una búsqueda",
+          "p_valor": 0.487572
+        },
+        {
+          "nombre": "Usuarios que usaron un filtro",
+          "p_valor": 0.406112
+        },
+        {
+          "nombre": "Usuarios que guardaron un favorito",
+          "p_valor": 0.790631
+        },
+        {
+          "nombre": "Usuarios que compartieron contenido",
+          "p_valor": 0.313399
+        },
+        {
+          "nombre": "Usuarios con más de 1 minuto en pantalla",
+          "p_valor": 0.946221
+        },
+        {
+          "nombre": "Usuarios con más de 3 minutos en pantalla",
+          "p_valor": 0.288252
+        },
+        {
+          "nombre": "Clics en el botón de ayuda",
+          "p_valor": 0.0280847
+        },
+        {
+          "nombre": "Usuarios que bajaron hasta la mitad de la pantalla",
+          "p_valor": 0.410603
+        },
+        {
+          "nombre": "Usuarios que bajaron hasta el final",
+          "p_valor": 0.411806
+        },
+        {
+          "nombre": "Usuarios con 2 o más sesiones",
+          "p_valor": 0.61406
+        },
+        {
+          "nombre": "Usuarios con 5 o más sesiones",
+          "p_valor": 0.401494
+        },
+        {
+          "nombre": "Usuarios que volvieron al día siguiente",
+          "p_valor": 0.468817
+        },
+        {
+          "nombre": "Usuarios que abrieron el menú",
+          "p_valor": 0.842307
+        },
+        {
+          "nombre": "Usuarios que activaron las notificaciones",
+          "p_valor": 0.745297
+        }
+      ],
+      "prob_algun_falso_positivo": 0.641514,
+      "umbral_bonferroni": 0.0025,
+      "semilla_datos": 1
+    },
+    "verdad": {
+      "efecto_real": "Sin efecto en ninguna métrica",
+      "mejor_decision": "quedarse_con_a",
+      "aceptables": [
+        "seguir_probando"
+      ]
+    },
+    "revelacion": {
+      "explicacion": "Mirar 20 métricas es como comprar 20 boletos de lotería: cada una tiene un 5% de probabilidad de salir significativa por azar. Con 20, la probabilidad de que al menos una salga es del 64%. Los clics en ayuda (p = 0,028) son ese boleto premiado por suerte. Si se ajusta el umbral por haber mirado 20 métricas (corrección de Bonferroni: 0,05 entre 20 = 0,0025), ya no es significativa.",
+      "error_que_se_evita": "Mirar 20 métricas y quedarse con la que sale",
+      "buena_practica": "Elegir una métrica principal antes de empezar",
+      "fuente": {
+        "titulo": "Springer, capítulo sobre el problema de las pruebas múltiples (en inglés)",
+        "url": "https://link.springer.com/chapter/10.1007/978-3-030-03499-3_5"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "leccion": "Reparto roto",
+    "situacion": {
+      "contexto": "Formulario de registro nuevo. Se planificó repartir las visitas 50/50.",
+      "version_a": "Formulario actual",
+      "version_b": "Formulario más corto",
+      "metrica": "Completaron el formulario",
+      "categoria": "Formulario",
+      "titulo": "Formulario de registro"
+    },
+    "datos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "a": {
+            "visitas": 5300,
+            "conversiones": 530
+          },
+          "b": {
+            "visitas": 4700,
+            "conversiones": 536
+          }
+        }
+      ],
+      "reparto_planeado": {
+        "a": 0.5,
+        "b": 0.5
+      }
+    },
+    "calculos": {
+      "tramos": [
+        {
+          "nombre": "Prueba completa",
+          "tasa_a_pct": 10.0,
+          "tasa_b_pct": 11.4043,
+          "dif_pp": 1.40426,
+          "p_valor": 0.0231425,
+          "ic95_pp": [
+            0.188472,
+            2.62004
+          ],
+          "conclusion": "se rechaza H0"
+        }
+      ],
+      "simulacion": {
+        "semilla": 2026,
+        "tests": 10000,
+        "frecuencias": [
+          {
+            "caso": "8",
+            "que": "resultado como el observado",
+            "veces": 202
+          },
+          {
+            "caso": "8",
+            "que": "p < 0,05",
+            "veces": 533
+          },
+          {
+            "caso": "8 (reparto)",
+            "que": "desvío de 300 o más con reparto 50/50 sano",
+            "veces": 0
+          }
+        ]
+      },
+      "prueba_reparto": {
+        "chi2": 36.0,
+        "p_valor": 1.97318e-09
+      }
+    },
+    "verdad": {
+      "efecto_real": "Sin efecto; un error envió a A a unos 300 visitantes que debían ir a B",
+      "mejor_decision": "algo_falla",
+      "aceptables": []
+    },
+    "revelacion": {
+      "explicacion": "Debía ser 50/50 y salió 5.300 contra 4.700, casi imposible por azar: un error envió a A a unos 300 visitantes de B.\nCon el reparto roto, el p = 0,023 del formulario no es fiable; primero hay que arreglar el error.",
+      "error_que_se_evita": "Analizar con un reparto roto",
+      "buena_practica": "Comprobar que el reparto real coincide con el planeado antes de analizar nada",
+      "fuente": {
+        "titulo": "Microsoft Research, Diagnosing Sample Ratio Mismatch in A/B Testing (en inglés)",
+        "url": "https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/"
+      },
+      "prueba_reparto": {
+        "titulo": "Prueba del reparto: ¿salió como se planeó?",
+        "antes": [
+          "Se planeó repartir las visitas 50/50: 5.000 por versión. Salieron 5.300 en A y 4.700 en B.",
+          "Para comprobarlo se usa la prueba de chi-cuadrado, que mide cuánto se aleja el reparto real del planeado. Cuanto más bajo, mejor."
+        ],
+        "resultado": "Resultado: chi-cuadrado = 36, p menor que 0,0001.",
+        "despues": [
+          "Microsoft, por ejemplo, considera que el reparto falló cuando p es menor que 0,0005 (un chi-cuadrado mayor que 12,1 con dos grupos). Este resultado está muy por encima de ese límite.",
+          "Como el reparto falló, el p = 0,023 de las conversiones no es fiable. Primero hay que encontrar y arreglar el error."
+        ]
+      }
+    }
+  }
+]

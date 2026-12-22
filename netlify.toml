@@ -1,0 +1,10 @@
+# Publica solo el juego y sus datos
+[build]
+  command = "mkdir -p dist && cp -r app data dist/"
+  publish = "dist"
+
+# La dirección principal abre el juego
+[[redirects]]
+  from = "/"
+  to = "/app/"
+  status = 302
