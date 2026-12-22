@@ -81,6 +81,7 @@
   .version .descripcion { flex: 1; font-weight: 700; margin: .6rem 0; }
   .medida { display: flex; justify-content: space-between; align-items: flex-end; gap: .5rem; font-size: .82rem; font-weight: 700; }
   .medida b { font: 700 1.55rem var(--cifra); white-space: nowrap; }
+  .ejemplo { margin: .6rem 0 0; font-size: .88rem; color: var(--gris); }
   .carril { display: block; height: 1rem; border: 2px solid var(--tinta); border-radius: 1rem; background: var(--hoja); overflow: hidden; margin-top: .3rem; }
   .barra { display: block; height: 100%; background: var(--rosa); border-right: 2px solid var(--tinta); transform-origin: left; animation: crecer .5s ease-out; }
   .es-b .barra { background: var(--lima); }
@@ -213,8 +214,8 @@ const ICONOS = {
 const OPCIONES = {
   lanzar_b: { icono: "cohete", color: "lima", ayuda: "Aplicar la variante B al 100%" },
   quedarse_con_a: { icono: "escudo", color: "rosa", ayuda: "Mantener la versión actual" },
-  seguir_probando: { icono: "reloj", color: "", ayuda: "Recoger más muestra antes de decidir" },
-  algo_falla: { icono: "bicho", color: "", ayuda: "Hay un sesgo o error en la medición" }
+  seguir_probando: { icono: "reloj", color: "", ayuda: "Mostrar la prueba a más personas hasta llegar a la muestra planeada y decidir al final" },
+  algo_falla: { icono: "bicho", color: "", ayuda: "El reparto o la forma de hacer la prueba no es fiable" }
 };
 
 function barraSuperior() {
@@ -292,10 +293,11 @@ function formatos(c) {
   };
 }
 
-function estadisticas(c, conTasas) {
+// "tasa" es el nombre de la tasa de la ronda; si se pasa, la lista incluye las tasas de A y B.
+function estadisticas(c, tasa) {
   const f = formatos(c);
   return '<ul class="cifras">' +
-    (conTasas ? "<li>Tasa de A: <b>" + f.tasaA + "</b></li><li>Tasa de B: <b>" + f.tasaB + "</b></li>" : "") +
+    (tasa ? "<li>" + esc(tasa) + " en A: <b>" + f.tasaA + "</b></li><li>" + esc(tasa) + " en B: <b>" + f.tasaB + "</b></li>" : "") +
     "<li>Diferencia entre B y A: <b>" + f.dif + "</b></li>" +
     "<li>Rango probable de la diferencia (intervalo del 95%): <b>" + f.rango + "</b></li>" +
     "<li>p-valor: <b>" + formatoP(c.p_valor) + "</b></li></ul>";
@@ -309,7 +311,8 @@ const AYUDA =
   "<p><b>Rango probable de la diferencia (intervalo del 95%):</b> las diferencias entre B y A que son compatibles con los datos.</p></details>";
 
 // Tarjeta izquierda: la situación y los datos. "indices" son los tramos visibles.
-function tarjetaDatos(caso, indices, titulo) {
+// "conEjemplo" añade la frase que explica la primera tasa del juego (ronda 1).
+function tarjetaDatos(caso, indices, titulo, conEjemplo) {
   const s = caso.situacion;
   // Todas las barras de la ronda usan la misma escala y empiezan en cero.
   const tope = 1.25 * Math.max(...caso.calculos.tramos.flatMap(t => [t.tasa_a_pct, t.tasa_b_pct]));
@@ -323,8 +326,9 @@ function tarjetaDatos(caso, indices, titulo) {
       '<header><span class="etiqueta ' + (letra === "B" ? "lima" : "rosa") + '">Versión ' + letra + "</span>" +
       "<span>" + miles(d.conversiones) + " de " + miles(d.visitas) + "</span></header>" +
       '<p class="descripcion">' + esc(texto) + "</p>" +
-      '<div class="medida"><span>Tasa de ' + letra + ":</span> <b>" + tasaTexto + "</b></div>" +
-      '<span class="carril" aria-hidden="true"><span class="barra" style="width:' + (100 * tasa / tope) + '%"></span></span></article>';
+      '<div class="medida"><span>' + esc(s.nombre_tasa) + " en&nbsp;" + letra + ":</span> <b>" + tasaTexto + "</b></div>" +
+      '<span class="carril" aria-hidden="true"><span class="barra" style="width:' + (100 * tasa / tope) + '%"></span></span>' +
+      (letra === "A" && conEjemplo && s.ejemplo_tasa_a ? '<p class="ejemplo">' + esc(s.ejemplo_tasa_a) + "</p>" : "") + "</article>";
   };
 
   let avisos = "";
@@ -342,7 +346,7 @@ function tarjetaDatos(caso, indices, titulo) {
     const c = caso.calculos.tramos[i];
     const lado = letra => {
       const l = letra.toLowerCase();
-      return "Tasa de " + letra + ": <b>" + formatos(c)["tasa" + letra] + "</b> (" + miles(d[l].conversiones) + " de " + miles(d[l].visitas) + ")";
+      return esc(s.nombre_tasa) + " en " + letra + ": <b>" + formatos(c)["tasa" + letra] + "</b> (" + miles(d[l].conversiones) + " de " + miles(d[l].visitas) + ")";
     };
     return '<section class="numeros"><h3>' + esc(d.nombre) + '</h3><p class="tasas">' + lado("A") + "<br>" + lado("B") + "</p>" +
       estadisticas(c) + "</section>";
@@ -373,7 +377,7 @@ function ronda() {
     "<span><strong>" + DECISIONES[clave] + "</strong><small>" + o.ayuda + "</small></span>" + ICONOS.flecha + "</button>").join("");
 
   mostrar(mesa(
-    tarjetaDatos(caso, indicesDe(caso)),
+    tarjetaDatos(caso, indicesDe(caso), caso.situacion.titulo_dia_3, true),
     '<span class="etiqueta lima">Tu decisión</span><h2 style="margin-top:.5rem">¿Qué haces?</h2>' +
     "<p>Elige una opción. Verás el resultado aquí mismo, sin cambiar de página.</p>" +
     '<div class="opciones">' + opciones + "</div>"
@@ -393,7 +397,7 @@ function decidir(decision) {
 function segundaPantalla() {
   const caso = casos[actual];
   mostrar(mesa(
-    tarjetaDatos(caso, [1], caso.situacion.titulo + ": día 14"),
+    tarjetaDatos(caso, [1], caso.situacion.titulo_dia_14),
     '<span class="etiqueta lima">Día 14</span><h2 style="margin-top:.5rem">Así terminó</h2>' +
     "<p>" + esc(caso.situacion.texto_dia_14) + "</p>" +
     '<button class="principal" id="ver">Ver qué pasaba</button>'
@@ -407,7 +411,7 @@ function tablaSemanas(caso) {
   const celda = d => '<td class="num">' + num(100 * d.conversiones / d.visitas, 1) + "%<small>" +
     miles(d.conversiones) + " de " + miles(d.visitas) + "</small></td>";
   const [total, ...semanas] = caso.datos.tramos;
-  return "<table><thead><tr><th>Periodo</th><th>Tasa de A</th><th>Tasa de B</th></tr></thead><tbody>" +
+  return "<table><thead><tr><th>Periodo</th><th>" + esc(caso.situacion.nombre_tasa) + " en A</th><th>" + esc(caso.situacion.nombre_tasa) + " en B</th></tr></thead><tbody>" +
     [...semanas, total].map(t => '<tr><th scope="row">' + esc(t.nombre) + "</th>" + celda(t.a) + celda(t.b) + "</tr>").join("") +
     "</tbody></table>";
 }
@@ -432,7 +436,7 @@ function bloqueReparto(b) {
 function resultadosEstadisticos(caso) {
   let html = caso.calculos.tramos.map(c =>
     '<section class="numeros">' + (caso.calculos.tramos.length > 1 || caso.datos.metricas ? "<h3>" + esc(c.nombre) + "</h3>" : "") +
-    estadisticas(c, true) + '<p style="margin:.6rem 0 0">' + esc(mayuscula(c.conclusion)) + ".</p></section>").join("");
+    estadisticas(c, caso.situacion.nombre_tasa) + '<p style="margin:.6rem 0 0">' + esc(mayuscula(c.conclusion)) + ".</p></section>").join("");
 
   if (caso.calculos.p_valores_metricas) {
     html += "<details><summary>Ver las " + caso.calculos.p_valores_metricas.length + " métricas</summary>" +
@@ -453,7 +457,7 @@ function revelacion() {
   const dia14 = caso.id === 4;
 
   mostrar(mesa(
-    tarjetaDatos(caso, dia14 ? [1] : indicesDe(caso), dia14 ? caso.situacion.titulo + ": día 14" : ""),
+    tarjetaDatos(caso, dia14 ? [1] : indicesDe(caso), caso.situacion.titulo_dia_14),
     '<div class="veredicto ' + r.tipo + '"><h2>' + titulos[r.tipo] + ": " + puntosTexto(r.puntos) + "</h2>" +
     "<p>Elegiste: " + DECISIONES[r.decision] + ".<br>Mejor decisión: <b>" +
     textoDecision(caso, caso.verdad.mejor_decision) + "</b>.</p>" +

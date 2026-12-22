@@ -4,6 +4,12 @@ Un juego de 8 rondas: ves los datos de un test A/B, decides si lanzarías la ver
 
 **Jugar:** <https://variante-b.netlify.app>. También puedes [probarlo en local](#cómo-probarlo-en-local).
 
+## Cómo se juega
+
+En cada ronda ves los datos de una prueba y eliges una de cuatro decisiones: lanzar B, quedarte con A, seguir probando o avisar de que algo falla en el test. La mejor decisión suma 10 puntos, una aceptable suma 5 y cualquier otra resta 10.
+
+Seguir probando no significa mirar los resultados cada día hasta que salga algo. Significa seguir mostrando las dos versiones a más personas hasta alcanzar el tamaño de muestra fijado al principio, y decidir una sola vez al final.
+
 ## Por qué existe
 
 Saber calcular un p-valor no basta para decidir bien. En un test A/B hay trampas habituales: muestras pequeñas, mirar antes de tiempo, demasiadas métricas, repartos rotos o la paradoja de Simpson. Este proyecto de aprendizaje las convierte en decisiones concretas y las explica en lenguaje sencillo. Los datos son simulados con un efecto conocido, así que se puede comparar cada decisión con la verdad.
@@ -19,7 +25,7 @@ Esta es también la lista de comprobación de un buen test A/B.
 | 3 | Significativo no es importante | Lanzar algo significativo pero minúsculo | Definir antes qué mejora mínima justifica el costo |
 | 4 | Mirar antes de tiempo | Mirar los resultados antes de tiempo | Fijar de antemano cuánto dura la prueba y no decidir antes |
 | 5 | Paradoja de Simpson | Cambiar el reparto a mitad de la prueba | Mantener el mismo reparto toda la prueba o analizar cada periodo por separado |
-| 6 | Sin efecto también es respuesta | Seguir buscando un efecto que no aparece | Aceptar "no se detecta efecto" como respuesta válida |
+| 6 | Sin efecto también es respuesta | Seguir buscando un efecto que no aparece | Si la prueba tuvo datos suficientes y no aparece ninguna diferencia, eso también es una respuesta: quédate con lo que ya tienes y prueba otra idea, en vez de alargar la prueba. |
 | 7 | Métricas múltiples | Mirar 20 métricas y quedarse con la que sale | Elegir una métrica principal antes de empezar |
 | 8 | Reparto roto | Analizar con un reparto roto | Comprobar que el reparto real coincide con el planeado antes de analizar nada |
 

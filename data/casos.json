@@ -8,7 +8,9 @@
       "version_b": "Asunto: “¿Hablamos 15 minutos esta semana?”",
       "metrica": "Abrieron el correo",
       "categoria": "Email marketing",
-      "titulo": "Asunto del correo de ventas"
+      "titulo": "Asunto del correo de ventas",
+      "nombre_tasa": "Tasa de apertura del correo",
+      "ejemplo_tasa_a": "De cada 100 personas que recibieron el correo, 12 lo abrieron."
     },
     "datos": {
       "tramos": [
@@ -66,12 +68,16 @@
       ]
     },
     "revelacion": {
-      "explicacion": "B se abrió más (16% contra 12%), pero sin efecto real una diferencia así sale por azar 1 de cada 4 veces (p = 0,25): no hay evidencia suficiente para rechazar H0.\nPara detectar con fiabilidad una diferencia real de 4 puntos harían falta unas 1.180 personas por versión, no 200.",
+      "explicacion": "B se abrió más (16% contra 12%), pero sin efecto real una diferencia así sale por azar 1 de cada 4 veces (p = 0,25): no hay evidencia suficiente para rechazar H0.\nPara detectar con fiabilidad una diferencia real de 4 puntos harían falta unas 1.180 personas por versión, no 200.\n¿Cómo se calcula cuánta gente hace falta? Antes de empezar se fijan tres datos: la tasa actual (12%), la diferencia mínima que te importa detectar (4 puntos) y la seguridad que quieres (umbral de 0,05 y un 80% de probabilidad de detectar la diferencia si existe). Con esos datos, una calculadora de tamaño de muestra da unas 1.180 personas por versión. Seguir probando significa enviar el correo a más contactos hasta llegar a esa cifra y decidir una sola vez al final. La calculadora enlazada da 1.078 porque usa una fórmula algo distinta; aquí usamos la que corresponde a nuestra prueba.",
       "error_que_se_evita": "Decidir con pocos datos",
       "buena_practica": "Calcular antes cuánta gente necesitas",
       "fuente": {
         "titulo": "OpenStax, Introducción a la estadística, sección 9.4",
         "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-4-eventos-poco-comunes-la-muestra-decision-y-conclusion"
+      },
+      "fuente_extra": {
+        "titulo": "Evan Miller, Sample Size Calculator: calculadora de tamaño de muestra (en inglés)",
+        "url": "https://www.evanmiller.org/ab-testing/sample-size.html"
       }
     }
   },
@@ -84,7 +90,8 @@
       "version_b": "Botón: “Crear mi cuenta”",
       "metrica": "Se registraron",
       "categoria": "Registro en app",
-      "titulo": "Botón de la página de registro"
+      "titulo": "Botón de la página de registro",
+      "nombre_tasa": "Tasa de registro"
     },
     "datos": {
       "tramos": [
@@ -157,7 +164,8 @@
       "version_b": "Carrito nuevo de una sola página",
       "metrica": "Terminaron la compra",
       "categoria": "Tienda online",
-      "titulo": "Carrito de compra"
+      "titulo": "Carrito de compra",
+      "nombre_tasa": "Tasa de compra"
     },
     "datos": {
       "tramos": [
@@ -234,8 +242,11 @@
       "version_b": "Texto: “Tu carrito caduca hoy”",
       "metrica": "Abrieron la app en la hora siguiente",
       "texto_dia_14": "El test siguió hasta el día 14, como estaba planeado. Así terminó.",
+      "titulo_dia_3": "Resultados del día 3 de 14 planeados",
+      "titulo_dia_14": "Resultados del día 14 (fin de la prueba)",
       "categoria": "Notificaciones push",
-      "titulo": "Mensaje de la app de comida"
+      "titulo": "Mensaje de la app de comida",
+      "nombre_tasa": "Tasa de apertura de la app tras el mensaje"
     },
     "datos": {
       "tramos": [
@@ -348,7 +359,8 @@
       "version_b": "Página con fotos más grandes",
       "metrica": "Hicieron una reserva",
       "categoria": "Reservas de hotel",
-      "titulo": "Fotos de la página de reservas"
+      "titulo": "Fotos de la página de reservas",
+      "nombre_tasa": "Tasa de reserva"
     },
     "datos": {
       "tramos": [
@@ -474,7 +486,8 @@
       "version_b": "Portada con una ilustración",
       "metrica": "Se inscribieron",
       "categoria": "Curso online",
-      "titulo": "Portada del curso"
+      "titulo": "Portada del curso",
+      "nombre_tasa": "Tasa de inscripción"
     },
     "datos": {
       "tramos": [
@@ -531,7 +544,7 @@
     "revelacion": {
       "explicacion": "La diferencia es de solo 0,08 puntos y no hay evidencia suficiente para rechazar H0 (p = 0,85). Lo que cambia respecto a la ronda 1 es el rango probable de la diferencia entre B y A: allí iba de -2,8 a +10,8 puntos y no sabíamos nada; aquí va de -0,75 a +0,91 puntos. Con 10.000 visitas por versión, los datos apuntan a que, si existe alguna diferencia entre B y A, es menor que 1 punto, así que no compensa cambiar la portada.",
       "error_que_se_evita": "Seguir buscando un efecto que no aparece",
-      "buena_practica": "Aceptar “no se detecta efecto” como respuesta válida",
+      "buena_practica": "Si la prueba tuvo datos suficientes y no aparece ninguna diferencia, eso también es una respuesta: quédate con lo que ya tienes y prueba otra idea, en vez de alargar la prueba.",
       "fuente": {
         "titulo": "OpenStax, Introducción a la estadística, sección 9.4",
         "url": "https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-4-eventos-poco-comunes-la-muestra-decision-y-conclusion"
@@ -547,7 +560,8 @@
       "version_b": "Pantalla rediseñada",
       "metrica": "Clics en el botón de ayuda (1 de 20 métricas miradas)",
       "categoria": "App móvil",
-      "titulo": "Nueva pantalla de inicio"
+      "titulo": "Nueva pantalla de inicio",
+      "nombre_tasa": "Porcentaje de usuarios que hicieron clic en ayuda"
     },
     "datos": {
       "tramos": [
@@ -815,7 +829,8 @@
       "version_b": "Formulario más corto",
       "metrica": "Completaron el formulario",
       "categoria": "Formulario",
-      "titulo": "Formulario de registro"
+      "titulo": "Formulario de registro",
+      "nombre_tasa": "Tasa de formularios completados"
     },
     "datos": {
       "tramos": [

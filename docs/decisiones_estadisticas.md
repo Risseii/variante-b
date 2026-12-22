@@ -9,7 +9,7 @@ Todos los números salen de [el notebook](../notebooks/01_generar_casos.ipynb). 
 | Comparar A y B | Chi-cuadrado de independencia | `scipy.stats.chi2_contingency(..., correction=False)` |
 | Comprobar el reparto (ronda 8) | Chi-cuadrado de bondad de ajuste | `scipy.stats.chisquare` contra el 50/50 planeado |
 | 20 métricas (ronda 7) | Corrección de Bonferroni | Umbral 0,05 / 20 = 0,0025 |
-| Tamaño de muestra (ronda 1) | Fórmula normal para dos proporciones | 12% contra 16%, potencia 0,8, alfa 0,05 en dos colas: 1.181 por versión (en el juego, "unas 1.180") |
+| Tamaño de muestra (ronda 1) | Fórmula normal para dos proporciones | 12% contra 16%, potencia 0,8, alfa 0,05 en dos colas: 1.181 por versión (en el juego, "unas 1.180"). Usa la tasa media de A y B, como la prueba de chi-cuadrado. La calculadora de Evan Miller usa solo la tasa actual y da 1.078 |
 
 - **Sin corrección de continuidad:** es la misma prueba que un z de dos proporciones y es la que se usó para verificar la tabla del plan.
 - **Con p > 0,05** se escribe "no hay evidencia suficiente para rechazar H0". No se afirma que H0 sea cierta.
